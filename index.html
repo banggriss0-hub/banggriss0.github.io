@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Kejutan untuk Diankuu</title>
+  <style>
+    body {
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family:"Segoe UI", Roboto, Arial, sans-serif;
+      overflow:hidden;
+      position:relative;
+    }
+    .card {
+      background:rgba(255,255,255,0.85);
+      padding:30px;
+      border-radius:16px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+      max-width:520px;
+    }
+    .card h1 {
+      margin:0 0 10px;
+      font-size:1.6rem;
+      color:#333;
+    }
+    .card p {
+      font-style:italic;
+      font-size:1.2rem;
+      color:#444;
+    }
+    .surprise {
+      font-size:2rem;
+      margin-top:10px;
+      animation: pulse 1.5s infinite;
+      color:#e63946;
+    }
+    @keyframes pulse {
+      0% {transform:scale(1);}
+      50% {transform:scale(1.2);}
+      100% {transform:scale(1);}
+    }
+    /* Tombol rahasia */
+    .btn {
+      margin-top:15px;
+      padding:10px 20px;
+      font-size:1rem;
+      border:none;
+      border-radius:8px;
+      background:#e63946;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .btn:hover {
+      background:#c1121f;
+    }
+    /* Pesan rahasia */
+    .secret {
+      display:none;
+      margin-top:15px;
+      font-size:1.1rem;
+      color:#111;
+      font-style:italic;
+      animation:fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+    /* Hati jatuh */
+    .heart {
+      position:absolute;
+      color:rgba(255,0,100,0.7);
+      font-size:24px;
+      animation:fall 6s linear infinite;
+    }
+    @keyframes fall {
+      0% {transform:translateY(-10vh) rotate(0deg); opacity:1;}
+      100% {transform:translateY(110vh) rotate(360deg); opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Untuk My Ndut❤️</h1>
+    <p>Semangat sayangg! Ujian ini pasti bisa kamu lewati dengan mudah<br>
+    Aku selalu percaya sama kamu🤍</p>
+    <div class="surprise">Kejutan untukmu</div>
+    <button class="btn" onclick="showSecret()">Klik di sini</button>
+    <div class="secret" id="secretMsg">
+      💌 Pesan Rahasia:<br>
+      Apapun hasil ujian kamu, kamu tetap yang terbaik, jangan pantang menyerah yaa sayang, Aris selalu di sini untuk dian walapun ga ngisiin soal ujian dian hehe, love youu sayang
+    </div>
+  </div>
+
+<!-- Musik romantis -->
+<audio autoplay loop>
+  <source src="audio.mp3" type="AUDIOS">
+</audio>
+
+  <script>
+    // bikin hati jatuh terus
+    function createHeart(){
+      const heart=document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML="💖";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.fontSize=(20+Math.random()*20)+"px";
+      heart.style.animationDuration=(4+Math.random()*4)+"s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),7000);
+    }
+    setInterval(createHeart,400);
+
+    // munculkan pesan rahasia
+    function showSecret(){
+      document.getElementById("secretMsg").style.display="block";
+    }
+  </script>
+</body>
+</html>
